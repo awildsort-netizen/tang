@@ -1,9 +1,11 @@
 .PHONY: all images test hooks
 
+PYTHON := $(shell command -v python3 || echo .venv/bin/python)
+
 all: images test
 
 images:
-	python attractor.py
+	$(PYTHON) attractor.py
 
 test:
 	demos/dbparts.py
