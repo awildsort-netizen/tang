@@ -1,4 +1,6 @@
 #!/bin/sh
 # Regenerate README images before every commit.
-make images
+PYTHON=$(command -v python3 || echo .venv/bin/python)
+if [ -f .venv/bin/python ]; then PYTHON=.venv/bin/python; fi
+$PYTHON attractor.py
 git add *.png
