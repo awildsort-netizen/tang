@@ -1,0 +1,4 @@
+#!/bin/sh
+# Regenerate README images before every commit.
+make images
+git add *.png
